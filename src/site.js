@@ -4,7 +4,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Today's hours (restaurant time zone)
-  var hrs = { 0: '12:00–9:00 PM', 1: 'Closed', 2: 'Closed', 3: '3:30–9:00 PM', 4: '12:00–9:00 PM', 5: '12:00–9:30 PM', 6: '12:00–10:00 PM' };
+  var hrs = { 0: '12:00–9:00 PM', 1: 'Closed', 2: 'Closed', 3: '3:30–9:00 PM', 4: '3:30–9:00 PM', 5: '12:00–9:30 PM', 6: '12:00–10:00 PM' };
   try {
     var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })).getDay();
     if ($('#todayHours')) {

@@ -32,8 +32,7 @@ BUSINESS = {
     "address": {"@type": "PostalAddress", "streetAddress": "7904 N Kings Hwy", "addressLocality": "Myrtle Beach",
                 "addressRegion": "SC", "postalCode": "29572", "addressCountry": "US"},
     "openingHoursSpecification": [
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "15:30", "closes": "21:00"},
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "12:00", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday"], "opens": "15:30", "closes": "21:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "12:00", "closes": "21:30"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "22:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "21:00"},
@@ -47,7 +46,7 @@ FAQ = [
     ("Can I order without the buffet?", "Yes. Seafood and steak entrées come with 2 sides, and you can order online for pickup at order.crabbygeorges.com."),
     ("Do you take reservations?", "Yes. Book online at crabbygeorges.com/reservations or call (843) 839-4044."),
     ("Is there a kids menu?", "Yes. Kids meals for ages 5 and under include chicken tenders, corn dogs, fried rice and corn on the cob."),
-    ("What are your hours?", "We are open Wednesday 3:30 PM to 9 PM, Thursday 12 PM to 9 PM, Friday 12 PM to 9:30 PM, Saturday 12 PM to 10 PM and Sunday 12 PM to 9 PM. We are closed Monday and Tuesday."),
+    ("What are your hours?", "We are open Wednesday and Thursday 3:30 PM to 9 PM, Friday 12 PM to 9:30 PM, Saturday 12 PM to 10 PM and Sunday 12 PM to 9 PM. We are closed Monday and Tuesday."),
     ("Where are you located?", "7904 N Kings Hwy, Myrtle Beach, SC 29572, a few blocks from the oceanfront and minutes from Broadway at the Beach."),
     ("What is Calabash style seafood?", "Calabash style means seafood that is lightly breaded and quickly fried, a tradition from the Carolina coast. Our fried bar has Calabash style shrimp, oysters, scallops, flounder and more."),
     ("How many items are on the buffet?", "More than 120 items, including snow crab legs, raw oysters, shrimp, mussels, clams, prime rib, steaks, fried seafood, Southern sides and desserts."),
@@ -289,7 +288,7 @@ def build():
         pagehead("Coupons &amp; Discounts", "Show these coupons on your phone at the host stand. Adult buffet only, one discount per guest.", "Save on the buffet") + "\n" + part("coupons"),
         crumbs="Coupons"))
     pages.append(page("/location/", "Hours & Directions | Crabby George's Seafood Buffet, 7904 N Kings Hwy, Myrtle Beach",
-        "Crabby George's Seafood Buffet is at 7904 N Kings Hwy, Myrtle Beach, SC 29572. Open Wed 3:30–9 PM, Thu 12–9 PM, Fri 12–9:30 PM, Sat 12–10 PM, Sun 12–9 PM. Closed Mon–Tue. Call (843) 839-4044.",
+        "Crabby George's Seafood Buffet is at 7904 N Kings Hwy, Myrtle Beach, SC 29572. Open Wed–Thu 3:30–9 PM, Fri 12–9:30 PM, Sat 12–10 PM, Sun 12–9 PM. Closed Mon–Tue. Call (843) 839-4044.",
         pagehead("Hours &amp; Directions", "A few blocks from the oceanfront on North Kings Highway, minutes from Broadway at the Beach.", "Visit us") + "\n" + part("visit"),
         crumbs="Hours & Directions"))
     pages.append(page("/drinks/", "Drinks & Cocktails | Crabby George's Seafood Buffet, Myrtle Beach",
@@ -336,7 +335,7 @@ def build():
 
 > All-you-can-eat Calabash seafood buffet with 120+ items at 7904 N Kings Hwy, Myrtle Beach, SC 29572. Phone (843) 839-4044.
 
-- Hours: Wed 3:30–9 PM, Thu 12–9 PM, Fri 12–9:30 PM, Sat 12–10 PM, Sun 12–9 PM; closed Mon–Tue
+- Hours: Wed–Thu 3:30–9 PM, Fri 12–9:30 PM, Sat 12–10 PM, Sun 12–9 PM; closed Mon–Tue
 - Buffet price: changes by day and time; call (843) 839-4044. Coupons: $2 off anytime, $5 off before 4 PM (adult buffet).
 - On the buffet: Alaskan snow crab legs, raw oysters, shrimp, mussels, clams, slow roast prime rib, Calabash style fried seafood
 - All-you-can-eat Alaskan king crab legs: the only one in Myrtle Beach; add-on to the adult buffet for an additional price, served to the table by your server
