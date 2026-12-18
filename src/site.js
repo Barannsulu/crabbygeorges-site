@@ -96,8 +96,6 @@
 (function () {
   try {
     if (new Date().toISOString().slice(0, 10) > '2026-12-25') return;
-    var KEY = 'cg_xmas_2026';
-    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var prev = document.activeElement;
     var o = document.createElement('div');
@@ -116,7 +114,6 @@
     var card = o.querySelector('.xm-card');
 
     function close() {
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
       o.classList.remove('on');
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', key);
@@ -134,7 +131,6 @@
     }
     o.addEventListener('click', function (e) { if (e.target === o) close(); });
     o.querySelector('.xm-x').addEventListener('click', close);
-    card.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} }); });
     document.addEventListener('keydown', key);
 
     // snowfall inside the card
