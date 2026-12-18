@@ -10,6 +10,9 @@ ROOT = pathlib.Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "site"
 DOMAIN = "https://crabbygeorges.com"
 TODAY = datetime.date.today().isoformat()
+import hashlib
+# cache-busting key from asset contents, so same-day edits are not served stale
+ASSET_V = hashlib.md5(b"".join(p.read_bytes() for p in sorted(SRC.glob("*.js")) + sorted(SRC.glob("*.css")))).hexdigest()[:8]
 
 def part(name):
     s = (SRC / "partials" / f"{name}.html").read_text()
@@ -199,7 +202,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, peek=False, og="/med
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v={TODAY}">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -211,7 +214,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, peek=False, og="/med
 {'<div class="peek" id="peek" aria-hidden="true"><img alt="" src="/media/snow-crab-plate.webp"></div>' if peek else ''}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="/assets/site.js?v={TODAY}" defer></script>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
@@ -258,7 +261,7 @@ RES_FORM = '''<section class="light section">
     <div class="res-msg" id="resMsg" role="status" hidden></div>
   </div>
 </section>
-<script src="/assets/reserve.js?v=''' + TODAY + '''" defer></script>'''
+<script src="/assets/reserve.js?v=''' + ASSET_V + '''" defer></script>'''
 
 def build():
     css = (SRC / "site.css").read_text() + (SRC / "extra.css").read_text()
