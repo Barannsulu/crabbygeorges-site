@@ -91,3 +91,69 @@
 
 /* hide holiday notes after their date */
 (function(){try{var t=new Date().toISOString().slice(0,10);document.querySelectorAll('[data-until]').forEach(function(el){if(t<el.getAttribute('data-until'))return;var r=el.querySelector('[data-regular]');if(r){r.textContent=r.getAttribute('data-regular');var h=el.querySelector('.hol');if(h)h.remove();el.removeAttribute('data-until');}else el.remove();});}catch(e){}})();
+
+/* Christmas notice: shown once per visitor, expires after Dec 25, 2026 */
+(function () {
+  try {
+    if (new Date().toISOString().slice(0, 10) > '2026-12-25') return;
+    var KEY = 'cg_xmas_2026';
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var prev = document.activeElement;
+    var o = document.createElement('div');
+    o.className = 'xm-ov';
+    o.innerHTML =
+      '<div class="xm-card" role="dialog" aria-modal="true" aria-labelledby="xmT">' +
+      '<canvas class="xm-snow" aria-hidden="true"></canvas>' +
+      '<div class="xm-lights" aria-hidden="true">' + new Array(15).join('<i></i>') + '</div>' +
+      '<button class="xm-x" type="button" aria-label="Close">&times;</button>' +
+      '<p class="xm-eyebrow">Happy Holidays from Crabby George\u2019s</p>' +
+      '<h2 id="xmT">We\u2019re <span>open</span><br>Christmas Eve<br><em>&amp;</em> Christmas Day</h2>' +
+      '<p class="xm-sub">Skip the cooking. Crab legs, 120+ buffet items and the whole family at one table.</p>' +
+      '<div class="xm-btns"><a class="xm-b1" href="/reservations/">Reserve a table</a><a class="xm-b2" href="tel:+18438394044">Call (843) 839-4044</a></div>' +
+      '</div>';
+    document.body.appendChild(o);
+    var card = o.querySelector('.xm-card');
+
+    function close() {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      o.classList.remove('on');
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', key);
+      setTimeout(function () { o.remove(); }, 400);
+      if (prev && prev.focus) prev.focus();
+    }
+    function key(e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') {
+        var f = [].slice.call(card.querySelectorAll('button,a[href]'));
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    }
+    o.addEventListener('click', function (e) { if (e.target === o) close(); });
+    o.querySelector('.xm-x').addEventListener('click', close);
+    card.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} }); });
+    document.addEventListener('keydown', key);
+
+    // snowfall inside the card
+    var cv = o.querySelector('.xm-snow'), cx = cv.getContext('2d'), fl = [], raf = 0, W = 0, H = 0;
+    function size() { var r = card.getBoundingClientRect(); W = cv.width = r.width; H = cv.height = r.height; }
+    function mk(top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 1 + Math.random() * 2.8, v: .5 + Math.random() * 1.1, s: Math.random() * 6.28 }; }
+    function tick() {
+      cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.85)';
+      fl.forEach(function (f) {
+        f.y += f.v; f.s += .02; f.x += Math.sin(f.s) * .4;
+        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+      });
+      raf = requestAnimationFrame(tick);
+    }
+    setTimeout(function () {
+      o.classList.add('on');
+      card.querySelector('.xm-b1').focus({ preventScroll: true });
+      if (!reduce) { size(); for (var i = 0; i < 55; i++) fl.push(mk(false)); tick(); }
+    }, 900);
+  } catch (e) {}
+})();

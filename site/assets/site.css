@@ -245,3 +245,34 @@ footer .proto{margin-left:auto;font-size:13px;color:var(--gold)}
 .holiday{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(242,182,50,.1);font-size:16px;line-height:1.5}
 .holiday strong{color:var(--gold)}
 .hours .hol{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(242,182,50,.18);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.3px;vertical-align:middle}
+
+/* Christmas notice */
+.xm-ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,24,.72);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.xm-ov.on{opacity:1;visibility:visible}
+.xm-card{position:relative;overflow:hidden;width:min(480px,100%);padding:54px 28px 30px;text-align:center;border-radius:18px;color:var(--bone);
+  background:radial-gradient(120% 90% at 50% 0%,#1f3a6b 0%,var(--navy-2) 45%,var(--navy) 100%);border:2px solid var(--gold);
+  box-shadow:0 0 0 6px rgba(215,38,46,.85),0 0 60px rgba(230,180,80,.35),0 30px 80px rgba(0,0,0,.6);
+  transform:translateY(40px) scale(.82) rotate(-2deg);opacity:0}
+.xm-ov.on .xm-card{animation:xmIn .8s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes xmIn{to{transform:none;opacity:1}}
+.xm-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xm-lights{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none}
+.xm-lights i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--red);box-shadow:0 0 12px 3px currentColor;color:var(--red);animation:xmTw 1.6s ease-in-out infinite}
+.xm-lights i:nth-child(3n+2){background:var(--gold);color:var(--gold);animation-delay:.5s}
+.xm-lights i:nth-child(3n){background:#fff;color:#bfe0ff;animation-delay:1s}
+@keyframes xmTw{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.xm-x{position:absolute;top:8px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--bone);font-size:26px;line-height:1;cursor:pointer}
+.xm-x:hover{background:rgba(255,255,255,.22)}
+.xm-eyebrow{position:relative;margin:0 0 12px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.xm-card h2{position:relative;font-size:clamp(26px,7.6vw,42px);line-height:1;white-space:nowrap;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.xm-card h2 span{color:var(--gold);display:inline-block;animation:xmPop 2.2s ease-in-out infinite}
+.xm-card h2 em{font-style:normal;color:var(--red-soft)}
+@keyframes xmPop{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.xm-sub{position:relative;margin:16px auto 22px;max-width:34ch;font-size:16px;color:var(--bone-2)}
+.xm-btns{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.xm-btns a{text-decoration:none;font-weight:700;font-size:16px;padding:13px 20px;border-radius:10px;min-height:44px}
+.xm-b1{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(215,38,46,.5)}
+.xm-b1:hover{background:#b81e25}
+.xm-b2{border:2px solid var(--gold);color:var(--gold)}
+.xm-b2:hover{background:rgba(230,180,80,.15)}
+@media (prefers-reduced-motion:reduce){.xm-ov.on .xm-card{animation:none;transform:none;opacity:1}.xm-lights i,.xm-card h2 span{animation:none}}
