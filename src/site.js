@@ -109,7 +109,7 @@
       '<button class="xm-x" type="button" aria-label="Close">&times;</button>' +
       '<p class="xm-eyebrow">Happy Holidays from Crabby George\u2019s</p>' +
       '<h2 id="xmT">We\u2019re <span>open</span><br>Christmas Eve<br><em>&amp;</em> Christmas Day</h2>' +
-      '<p class="xm-sub">Skip the cooking. Crab legs, 120+ buffet items and the whole family at one table.</p>' +
+      '<p class="xm-sub">Doors open at 12 PM both days. Skip the cooking: crab legs, 120+ buffet items and the whole family at one table.</p>' +
       '<div class="xm-btns"><a class="xm-b1" href="/reservations/">Reserve a table</a><a class="xm-b2" href="tel:+18438394044">Call (843) 839-4044</a></div>' +
       '</div>';
     document.body.appendChild(o);
